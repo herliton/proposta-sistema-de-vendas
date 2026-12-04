@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nodemon src/server.js",
-    "start": "prisma migrate deploy && node src/server.js",
+    "dev": "prisma generate && prisma migrate deploy && nodemon src/server.js",
+    "start": "prisma generate && prisma migrate deploy && node src/server.js",
     "start:only": "node src/server.js",
     "build": "prisma generate",
     "prisma:generate": "prisma generate",

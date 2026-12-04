@@ -44,7 +44,7 @@ model Usuario {
   status                          String                 @default("ativo")
   telefone                        String?
   cnpj                            String?                @db.VarChar(14)
-  descricaoMei                    String?                @db.VarChar(255)
+  nomeMei                         String?                @db.VarChar(255)
   valorTransporte                 Decimal?               @db.Decimal(12, 2)
   avatarUrl                       String?
   cep                             String?

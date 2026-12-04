@@ -16,7 +16,7 @@ const activeAdminProfiles = ['ADMIN', 'ADMINISTRADOR'];
 const normalizedEmail = (value) => String(value || '').trim().toLowerCase();
 const userResponse = (user) => ({
   id: user.id, nome: user.nome, email: user.email, perfil: user.perfil, status: user.status || 'ativo',
-  telefone: user.telefone || user.vendedores?.[0]?.telefone || '', cnpj: user.cnpj || '', descricaoMei: user.descricaoMei || '',
+  telefone: user.telefone || user.vendedores?.[0]?.telefone || '', cnpj: user.cnpj || '', nomeMei: user.nomeMei || '',
   valorTransporte: user.valorTransporte ?? '', cep: user.cep || '', logradouro: user.logradouro || '',
   numero: user.numero || '', complemento: user.complemento || '', bairro: user.bairro || '', cidade: user.cidade || '', estado: user.estado || '',
   firstAccess: Boolean(user.firstAccess), lojaId: user.lojaId ?? 1, lojaNome: user.loja?.nome || '', gerenteId: user.gerenteId ?? null, equipeId: user.equipeId ?? null,
@@ -39,7 +39,7 @@ const profileFields = (body) => ({
   nome: String(body.nome || '').trim(), perfil: String(body.perfil || 'SELLER').toUpperCase(),
   telefone: String(body.telefone || '').trim() || null,
   cnpj: String(body.cnpj || '').replace(/\D/g, '') || null,
-  descricaoMei: String(body.descricaoMei || '').trim() || null,
+  nomeMei: String(body.nomeMei || '').trim() || null,
   valorTransporte: body.valorTransporte === '' || body.valorTransporte === null || body.valorTransporte === undefined
     ? null
     : Number(body.valorTransporte),
@@ -51,7 +51,7 @@ const profileFields = (body) => ({
 });
 const invalidProfileFields = (fields) => {
   if (fields.cnpj && fields.cnpj.length !== 14) return 'O CNPJ deve ter 14 dígitos.';
-  if (fields.descricaoMei?.length > 255) return 'A descrição do MEI deve ter no máximo 255 caracteres.';
+  if (fields.nomeMei?.length > 255) return 'O nome do MEI deve ter no máximo 255 caracteres.';
   if (fields.valorTransporte !== null && (!Number.isFinite(fields.valorTransporte) || fields.valorTransporte < 0)) return 'Informe um valor de transporte válido, maior ou igual a zero.';
   if (fields.valorTransporte !== null && fields.valorTransporte > 9999999999.99) return 'O valor do transporte excede o limite permitido.';
   return '';

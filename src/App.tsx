@@ -445,7 +445,7 @@ function AuthScreen({ onAuthenticated, initialNotice = "" }: { onAuthenticated: 
 
 type ManagedUser = {
   id: number; nome: string; email: string; perfil: string; status: string; telefone: string;
-  cnpj: string; descricaoMei: string; valorTransporte: string | number;
+  cnpj: string; nomeMei: string; valorTransporte: string | number;
   cep: string; logradouro: string; numero: string; complemento: string; bairro: string; cidade: string; estado: string; lojaId: number; lojaNome: string;
   gerenteId?: number | null; equipeId?: number | null; equipeNome?: string | null; equipeGerenteNome?: string | null;
 };
@@ -453,7 +453,7 @@ type ManagedUser = {
 type ManagedUserForm = Omit<ManagedUser, "id">;
 
 const emptyUserForm: ManagedUserForm = {
-  nome: "", email: "", perfil: "SELLER", status: "ativo", telefone: "", cnpj: "", descricaoMei: "", valorTransporte: "", cep: "", logradouro: "",
+  nome: "", email: "", perfil: "SELLER", status: "ativo", telefone: "", cnpj: "", nomeMei: "", valorTransporte: "", cep: "", logradouro: "",
   numero: "", complemento: "", bairro: "", cidade: "", estado: "", lojaId: 1, lojaNome: "",
 };
 
@@ -521,7 +521,7 @@ function UsersPage({ authToken }: { authToken: string }) {
     setEditingId(user?.id ?? null);
     setForm(user ? {
       nome: user.nome, email: user.email, perfil: user.perfil.toUpperCase(), status: user.status,
-      telefone: user.telefone || "", cnpj: maskCnpj(user.cnpj || ""), descricaoMei: user.descricaoMei || "", valorTransporte: user.valorTransporte ?? "",
+      telefone: user.telefone || "", cnpj: maskCnpj(user.cnpj || ""), nomeMei: user.nomeMei || "", valorTransporte: user.valorTransporte ?? "",
       cep: user.cep || "", logradouro: user.logradouro || "", numero: user.numero || "",
       complemento: user.complemento || "", bairro: user.bairro || "", cidade: user.cidade || "", estado: user.estado || "", lojaId: user.lojaId || 1, lojaNome: user.lojaNome || "",
     } : { ...emptyUserForm, lojaId: stores[0]?.id || 1 });
@@ -612,7 +612,7 @@ function UsersPage({ authToken }: { authToken: string }) {
         <div className="modal-row"><label>Status<select disabled={Boolean(editingId)} value={form.status} onChange={(event) => updateField("status", event.target.value)}><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></label><label>Loja<select value={form.lojaId} onChange={(event) => updateField("lojaId", Number(event.target.value))}>{stores.map((store) => <option key={store.id} value={store.id}>{store.nome}</option>)}</select></label></div>
         <div className="form-section-title">Dados do MEI e transporte</div>
         <div className="modal-row"><label>CNPJ<input inputMode="numeric" maxLength={18} value={maskCnpj(form.cnpj)} onChange={(event) => updateField("cnpj", event.target.value)} placeholder="00.000.000/0000-00"/></label><label>Valor do transporte<MoneyInput value={form.valorTransporte} onValueChange={(value) => updateField("valorTransporte", value)} placeholder="R$ 0,00"/></label></div>
-        <label>Descrição do MEI<textarea rows={3} maxLength={255} value={form.descricaoMei} onChange={(event) => updateField("descricaoMei", event.target.value)} placeholder="Atividade principal exercida pelo MEI"/></label>
+        <label>Nome do MEI<input maxLength={255} value={form.nomeMei} onChange={(event) => updateField("nomeMei", event.target.value)} placeholder="Nome empresarial do MEI"/></label>
         <div className="form-section-title">Endereço completo</div>
         <div className="cep-row"><label>CEP<input value={form.cep} onChange={(event) => updateField("cep", event.target.value)} onBlur={() => { if (form.cep.replace(/\D/g, "").length === 8) void lookupCep(); }} placeholder="00000-000"/></label><button type="button" onClick={() => void lookupCep()}><Icon name="search" size={15}/>Buscar CEP</button><span>{cepStatus}</span></div>
         <div className="modal-row address-main"><label>Logradouro<input value={form.logradouro} onChange={(event) => updateField("logradouro", event.target.value)}/></label><label>Número<input value={form.numero} onChange={(event) => updateField("numero", event.target.value)} placeholder="Nº"/></label></div>

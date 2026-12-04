@@ -40,26 +40,28 @@ veículo selecionado.
 1. Configure MySQL e crie `backend/.env` com `DATABASE_URL` e
    `JWT_SECRET`. O manual explica as variáveis necessárias e como criar o
    banco.
-2. Prepare e inicie a API:
+2. Instale as dependências da API e do frontend:
 
    ```bash
    cd backend
    npm ci
-   npm run prisma:generate
-   npm run db:migrate:deploy
-   npm run dev
+   cd ..
+   npm ci
    ```
 
-   Em produção, `npm start` executa `prisma migrate deploy` antes de iniciar a API,
-   criando automaticamente as colunas novas (ex.: `tipoVeiculo`, `combustivel` e
-   `mesReferencia` em `Veiculo`). Use `npm run start:only` para iniciar sem migrar.
-
-3. Em outro terminal, na raiz do repositório, inicie o frontend:
+3. Na raiz do repositório, inicie frontend e API juntos:
 
    ```bash
-   npm ci
    npm run dev
    ```
+
+   O comando gera o cliente Prisma, aplica as migrações pendentes e só então inicia
+   a API com recarregamento automático e o Vite. Para depurar os processos
+   separadamente, use `npm run dev:backend` e `npm run dev:frontend`.
+
+   Em produção, `cd backend && npm start` também gera o cliente Prisma e executa
+   `prisma migrate deploy` antes de iniciar a API. Use `npm run start:only` para
+   iniciar sem gerar o cliente ou aplicar migrações.
 
 O backend usa a porta `4000` e o Vite usa `8443` por padrão. No
 desenvolvimento, o Vite encaminha `/api` e `/uploads` para o backend.
