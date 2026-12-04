@@ -16,7 +16,8 @@ const activeAdminProfiles = ['ADMIN', 'ADMINISTRADOR'];
 const normalizedEmail = (value) => String(value || '').trim().toLowerCase();
 const userResponse = (user) => ({
   id: user.id, nome: user.nome, email: user.email, perfil: user.perfil, status: user.status || 'ativo',
-  telefone: user.telefone || user.vendedores?.[0]?.telefone || '', cep: user.cep || '', logradouro: user.logradouro || '',
+  telefone: user.telefone || user.vendedores?.[0]?.telefone || '', cnpj: user.cnpj || '', descricaoMei: user.descricaoMei || '',
+  valorTransporte: user.valorTransporte ?? '', cep: user.cep || '', logradouro: user.logradouro || '',
   numero: user.numero || '', complemento: user.complemento || '', bairro: user.bairro || '', cidade: user.cidade || '', estado: user.estado || '',
   firstAccess: Boolean(user.firstAccess), lojaId: user.lojaId ?? 1, lojaNome: user.loja?.nome || '', gerenteId: user.gerenteId ?? null, equipeId: user.equipeId ?? null,
 });
@@ -36,12 +37,25 @@ const conflictEmail = async (email, excludeId) => {
 };
 const profileFields = (body) => ({
   nome: String(body.nome || '').trim(), perfil: String(body.perfil || 'SELLER').toUpperCase(),
-  telefone: String(body.telefone || '').trim() || null, cep: String(body.cep || '').trim() || null,
+  telefone: String(body.telefone || '').trim() || null,
+  cnpj: String(body.cnpj || '').replace(/\D/g, '') || null,
+  descricaoMei: String(body.descricaoMei || '').trim() || null,
+  valorTransporte: body.valorTransporte === '' || body.valorTransporte === null || body.valorTransporte === undefined
+    ? null
+    : Number(body.valorTransporte),
+  cep: String(body.cep || '').trim() || null,
   logradouro: String(body.logradouro || '').trim() || null, numero: String(body.numero || '').trim() || null,
   complemento: String(body.complemento || '').trim() || null, bairro: String(body.bairro || '').trim() || null,
   cidade: String(body.cidade || '').trim() || null, estado: String(body.estado || '').trim().toUpperCase() || null,
   status: String(body.status || 'ativo').trim().toLowerCase(),
 });
+const invalidProfileFields = (fields) => {
+  if (fields.cnpj && fields.cnpj.length !== 14) return 'O CNPJ deve ter 14 dígitos.';
+  if (fields.descricaoMei?.length > 255) return 'A descrição do MEI deve ter no máximo 255 caracteres.';
+  if (fields.valorTransporte !== null && (!Number.isFinite(fields.valorTransporte) || fields.valorTransporte < 0)) return 'Informe um valor de transporte válido, maior ou igual a zero.';
+  if (fields.valorTransporte !== null && fields.valorTransporte > 9999999999.99) return 'O valor do transporte excede o limite permitido.';
+  return '';
+};
 export const register = async (req, res) => {
   return res.status(410).json({ success: false, message: 'O cadastro público foi desativado.', error: 'PUBLIC_REGISTRATION_DISABLED' });
 };
@@ -270,6 +284,8 @@ export const getUserById = async (req, res) => {
 
 export const createUser = async (req, res) => {
   const fields = profileFields(req.body);
+  const profileFieldsError = invalidProfileFields(fields);
+  if (profileFieldsError) return res.status(400).json({ success: false, error: 'BAD_REQUEST', message: profileFieldsError });
   const email = normalizedEmail(req.body.email);
   if (!fields.nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ success: false, message: 'Nome e e-mail válido são obrigatórios', error: 'BAD_REQUEST' });
   if (fields.nome.length > 191 || email.length > 191 || fields.telefone?.length > 191) return res.status(400).json({ success: false, error: 'BAD_REQUEST', message: 'Nome, e-mail e telefone devem ter no máximo 191 caracteres.' });
@@ -304,6 +320,8 @@ export const updateUser = async (req, res) => {
   const current = await prisma.usuario.findUnique({ where: { id }, include: { vendedores: { take: 1 }, loja: true } });
   if (!current) return res.status(404).json({ success: false, message: 'Usuário não encontrado', error: 'NOT_FOUND' });
   const fields = profileFields({ ...current, ...req.body });
+  const profileFieldsError = invalidProfileFields(fields);
+  if (profileFieldsError) return res.status(400).json({ success: false, error: 'BAD_REQUEST', message: profileFieldsError });
   if (!fields.nome || fields.nome.length > 191 || fields.telefone?.length > 191) return res.status(400).json({ success: false, message: 'Nome e telefone são obrigatórios e devem ter no máximo 191 caracteres.', error: 'BAD_REQUEST' });
   if (!roles.includes(fields.perfil)) return res.status(400).json({ success: false, message: 'Perfil inválido', error: 'BAD_REQUEST' });
   if (req.body.status !== undefined && !['ativo', 'inativo'].includes(String(req.body.status).toLowerCase())) return res.status(400).json({ success: false, error: 'INVALID_STATUS', message: 'O status deve ser ativo ou inativo.' });
