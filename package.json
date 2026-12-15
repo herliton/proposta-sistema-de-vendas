@@ -36,6 +36,7 @@
     "postcss@8.5.32": true,
     "vite@8.3.7": true,
     "core-js@3.51.0": true,
-    "tapable@2.3.3": true
+    "tapable@2.3.3": true,
+    "esbuild@0.28.2": true
   }
 }
