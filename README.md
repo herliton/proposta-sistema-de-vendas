@@ -111,3 +111,60 @@ credenciais de desenvolvimento do Docker Compose em produção.
 ## Repositório
 
 <https://github.com/herliton/proposta-sistema-de-vendas>
+
+## Recuperação do P3009 na implantação da API
+
+A Hostinger deve continuar executando os comandos dentro de 'backend/':
+
+~~~bash
+npm ci
+npm run build
+npm run db:migrate:deploy
+npm start
+~~~
+
+O comando 'db:migrate:deploy' gera o Prisma Client, verifica o banco configurado
+em 'DATABASE_URL' e depois executa o deploy normal do Prisma. O mesmo caminho é
+usado por 'npm start' e pelo desenvolvimento local.
+
+Existe uma recuperação restrita à migration
+'20261103150000_vehicle_fipe_fields', que pode ter falhado porque uma ou mais
+colunas já haviam sido criadas manualmente:
+
+- Exige um único registro de falha, com erro registrado e checksum correspondente
+  ao arquivo original da migration; não trata migrations ainda em execução.
+- Confere 'Veiculo.id' inteiro com auto incremento e as definições exatas de
+  'tipoVeiculo', 'combustivel' e 'mesReferencia'.
+- Guarda um snapshot do histórico/definições em arquivo temporário privado,
+  indicado no log. Isso não é um backup completo do banco e pode ser removido
+  pela hospedagem; mantenha os backups de produção.
+- Adiciona somente colunas FIPE ausentes, sem excluir colunas, tabelas ou dados.
+  Como DDL MySQL não é transacional, uma interrupção pode deixar essas adições
+  parciais; a próxima execução verifica novamente antes de continuar.
+- Após conferir as três colunas, executa
+  'prisma migrate resolve --applied 20261103150000_vehicle_fipe_fields'
+  e então 'prisma migrate deploy'. A migration original não foi modificada.
+- Interrompe a implantação se encontrar outras falhas, checksum diferente,
+  definição incompatível ou erro de conexão/permissão. Não usa 'db push', reset,
+  exclusão do histórico nem resolve indiscriminado.
+
+A recuperação roda no ambiente da Hostinger usando o banco configurado lá.
+Uma configuração local com o mesmo nome de schema não é acesso ao banco remoto.
+
+### Validação
+
+~~~bash
+cd backend
+npm test
+~~~
+
+O teste de integração é opcional, exige MySQL local com permissão de criar um
+schema temporário e usa apenas um banco novo com prefixo 'vfc_recovery_test_'.
+Ele testa instalação nova, P3009, schema parcial, dados preservados e reexecução,
+removendo somente o banco temporário ao final. Para executá-lo no PowerShell:
+
+~~~powershell
+$env:VFC_MYSQL_RECOVERY_TEST = '1'
+node --test tests/migrationRecovery.mysql.test.js
+Remove-Item Env:VFC_MYSQL_RECOVERY_TEST
+~~~
