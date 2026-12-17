@@ -27,7 +27,7 @@ export const fichaPdfFilename = (ficha, dossie = false) => `${dossie ? 'dossie' 
 
 export function renderFichaPdf(ficha, loja, output, { historico = null } = {}) {
   const isDossie = Array.isArray(historico);
-  const doc = new PDFDocument({ size: 'A4', margin: 52, bufferPages: true, info: { Title: `Ficha de recuperação de crédito ${ficha.id}`, Author: 'VFC Multimarcas' } });
+  const doc = new PDFDocument({ size: 'A4', margin: 52, bufferPages: true, info: { Title: `Ficha de recuperação de crédito ${ficha.id}`, Author: 'Soluções Financeiras' } });
   doc.pipe(output);
   const left = 52; const right = 543; const width = right - left;
   const navy = '#123d2c'; const muted = '#4a5d52'; const line = '#dfe6e0'; const gold = '#c59a43';
@@ -65,7 +65,7 @@ export function renderFichaPdf(ficha, loja, output, { historico = null } = {}) {
   doc.image(logoPath, left, 40, { fit: [160, 62] });
   const address = joinParts([joinParts([loja?.logradouro, loja?.numero], ', '), loja?.complemento, loja?.bairro]);
   const city = joinParts([joinParts([loja?.cidade, loja?.estado], '/'), loja?.cep ? `CEP ${loja.cep}` : '']);
-  doc.fillColor(navy).font('Helvetica-Bold').fontSize(11).text(loja?.nome || 'VFC Multimarcas', 220, 42, { width: right - 220, align: 'right' });
+  doc.fillColor(navy).font('Helvetica-Bold').fontSize(11).text(loja?.nome || 'Soluções Financeiras', 220, 42, { width: right - 220, align: 'right' });
   doc.fillColor(muted).font('Helvetica').fontSize(8.5);
   [loja?.cnpj ? `CNPJ ${formatDoc(loja.cnpj)}` : '', address, city, joinParts([loja?.telefone, loja?.email], '  •  ')].filter(Boolean)
     .forEach((item) => doc.text(item, 220, doc.y + 1, { width: right - 220, align: 'right' }));
@@ -183,7 +183,7 @@ export function renderFichaPdf(ficha, loja, output, { historico = null } = {}) {
   for (let i = range.start; i < range.start + range.count; i += 1) {
     doc.switchToPage(i);
     doc.page.margins.bottom = 0;
-    doc.fillColor(muted).font('Helvetica').fontSize(8).text(`${loja?.nome || 'VFC Multimarcas'}  •  Ficha ${String(ficha.id).padStart(5, '0')}  •  Página ${i + 1} de ${range.count}`, left, 810, { width, align: 'center', lineBreak: false });
+    doc.fillColor(muted).font('Helvetica').fontSize(8).text(`${loja?.nome || 'Soluções Financeiras'}  •  Ficha ${String(ficha.id).padStart(5, '0')}  •  Página ${i + 1} de ${range.count}`, left, 810, { width, align: 'center', lineBreak: false });
   }
   doc.end();
 }

@@ -207,7 +207,7 @@ os critérios de aceite da especificação.
 ### Testes manuais da API com Thunder Client
 
 A coleção importável está em
-[`backend/thunder-client/VFC-Multimarcas.json`](./backend/thunder-client/VFC-Multimarcas.json).
+[`backend/thunder-client/solucoes-financeiras.json`](./backend/thunder-client/solucoes-financeiras.json).
 No VS Code, abra a extensão Thunder Client, escolha **Import** e selecione
 esse arquivo. A coleção cobre os endpoints atualmente montados em
 `backend/src/app.js`, incluindo rotas de autenticação, permissões,
@@ -281,20 +281,20 @@ repositório privado. Não coloque token do GitHub na URL ou no histórico
 do shell. Substitua `<URL-DO-REPOSITORIO>`:
 
 ```bash
-sudo mkdir -p /var/www/vfc-multimarcas
-sudo chown "$USER":"$USER" /var/www/vfc-multimarcas
-git clone <URL-DO-REPOSITORIO> /var/www/vfc-multimarcas
+sudo mkdir -p /var/www/solucoes-financeiras
+sudo chown "$USER":"$USER" /var/www/solucoes-financeiras
+git clone <URL-DO-REPOSITORIO> /var/www/solucoes-financeiras
 ```
 
 Instale dependências do backend:
 
 ```bash
-cd /var/www/vfc-multimarcas/backend
+cd /var/www/solucoes-financeiras/backend
 npm ci
 npm run prisma:generate
 ```
 
-Crie `/etc/vfc-multimarcas/backend.env` fora do repositório, com
+Crie `/etc/solucoes-financeiras/backend.env` fora do repositório, com
 permissões restritas ao root e ao usuário do serviço. Configure:
 
 ```dotenv
@@ -316,7 +316,7 @@ Antes de migrar dados reais, faça backup e revise as migrações pendentes.
 Após corrigir os bloqueadores:
 
 ```bash
-cd /var/www/vfc-multimarcas/backend
+cd /var/www/solucoes-financeiras/backend
 npm run db:migrate:deploy
 ```
 
@@ -326,7 +326,7 @@ configure e teste o fluxo de primeiro administrador da seção 5.3.1.
 ### 5.3 Build do frontend
 
 ```bash
-cd /var/www/vfc-multimarcas
+cd /var/www/solucoes-financeiras
 npm ci
 VITE_API_URL=/api npm run build
 ```
@@ -412,15 +412,15 @@ caminho absoluto do Node.js instalado:
 
 ```ini
 [Unit]
-Description=API VFC Multimarcas
+Description=API Soluções Financeiras
 After=network.target
 
 [Service]
 Type=simple
 User=vfcapp
 Group=vfcapp
-WorkingDirectory=/var/www/vfc-multimarcas/backend
-EnvironmentFile=/etc/vfc-multimarcas/backend.env
+WorkingDirectory=/var/www/solucoes-financeiras/backend
+EnvironmentFile=/etc/solucoes-financeiras/backend.env
 ExecStart=/CAMINHO/ABSOLUTO/PARA/npm start
 Restart=on-failure
 RestartSec=5
@@ -458,7 +458,7 @@ antes de recarregar:
 server {
     listen 80;
     server_name SEU_DOMINIO www.SEU_DOMINIO;
-    root /var/www/vfc-multimarcas/dist;
+    root /var/www/solucoes-financeiras/dist;
     index index.html;
 
     client_max_body_size 105m;

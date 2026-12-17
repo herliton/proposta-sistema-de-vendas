@@ -306,7 +306,7 @@ export const downloadPropostaPdf = async (req, res) => {
   const filename = `proposta-${proposal.id}.pdf`;
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-  const doc = new PDFDocument({ size: 'A4', margin: 52, bufferPages: true, info: { Title: `Proposta comercial ${proposal.id}`, Author: 'VFC Multimarcas' } });
+  const doc = new PDFDocument({ size: 'A4', margin: 52, bufferPages: true, info: { Title: `Proposta comercial ${proposal.id}`, Author: 'Soluções Financeiras' } });
   doc.pipe(res);
   const client = proposal.cliente;
   const vehicle = proposal.veiculo;
@@ -350,7 +350,7 @@ export const downloadPropostaPdf = async (req, res) => {
   doc.image(logoPath, left, 40, { fit: [160, 62] });
   const storeAddress = joinParts([joinParts([store?.logradouro, store?.numero], ', '), store?.complemento, store?.bairro]);
   const storeCity = joinParts([joinParts([store?.cidade, store?.estado], '/'), store?.cep ? `CEP ${store.cep}` : '']);
-  doc.fillColor(navy).font('Helvetica-Bold').fontSize(11).text(store?.nome || 'VFC Multimarcas', 220, 42, { width: right - 220, align: 'right' });
+  doc.fillColor(navy).font('Helvetica-Bold').fontSize(11).text(store?.nome || 'Soluções Financeiras', 220, 42, { width: right - 220, align: 'right' });
   doc.fillColor(muted).font('Helvetica').fontSize(8.5);
   [store?.cnpj ? `CNPJ ${formatCnpj(store.cnpj)}` : '', storeAddress, storeCity, joinParts([store?.telefone, store?.email], '  •  ')].filter(Boolean)
     .forEach((item) => doc.text(item, 220, doc.y + 1, { width: right - 220, align: 'right' }));
@@ -399,10 +399,10 @@ export const downloadPropostaPdf = async (req, res) => {
   sectionTitle(6, 'Encerramento e Aceite');
   paragraph(`Esta proposta é válida até ${validity}. Valores e parcelas são estimativas e dependem da aprovação de crédito e das condições vigentes na data da contratação.`);
   ensureSpace(150);
-  doc.fillColor(navy).font('Helvetica-Bold').fontSize(10).text(`Consultor responsável: ${proposal.vendedor?.nome || 'Equipe VFC Multimarcas'}`, left, doc.y + 14, { width });
+  doc.fillColor(navy).font('Helvetica-Bold').fontSize(10).text(`Consultor responsável: ${proposal.vendedor?.nome || 'Equipe Soluções Financeiras'}`, left, doc.y + 14, { width });
   const signatureY = doc.y + 52;
   doc.moveTo(left, signatureY).lineTo(245, signatureY).strokeColor('#8a9a90').lineWidth(0.8).stroke().moveTo(350, signatureY).lineTo(right, signatureY).stroke();
-  doc.fillColor(muted).font('Helvetica').fontSize(9).text(store?.nome || 'VFC Multimarcas', left, signatureY + 6, { width: 193, align: 'center' });
+  doc.fillColor(muted).font('Helvetica').fontSize(9).text(store?.nome || 'Soluções Financeiras', left, signatureY + 6, { width: 193, align: 'center' });
   doc.text('Cliente (aceite)', 350, signatureY + 6, { width: 193, align: 'center' });
   doc.text('Local e data: ______________________________', left, signatureY + 30, { width });
 
@@ -410,7 +410,7 @@ export const downloadPropostaPdf = async (req, res) => {
   for (let index = 0; index < range.count; index += 1) {
     doc.switchToPage(range.start + index);
     doc.page.margins.bottom = 0;
-    doc.fillColor('#8a9a90').font('Helvetica').fontSize(8).text(`VFC Multimarcas  •  Proposta ${String(proposal.id).padStart(5, '0')}  •  Página ${index + 1} de ${range.count}`, left, 800, { width, align: 'center', lineBreak: false });
+    doc.fillColor('#8a9a90').font('Helvetica').fontSize(8).text(`Soluções Financeiras  •  Proposta ${String(proposal.id).padStart(5, '0')}  •  Página ${index + 1} de ${range.count}`, left, 800, { width, align: 'center', lineBreak: false });
   }
   doc.end();
 };

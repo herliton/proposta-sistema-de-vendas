@@ -10,7 +10,7 @@ import CreditRecoveryFichas from "./CreditRecoveryFichas";
 import SellerClientRegistration from "./SellerClientRegistration2";
 import ManagerDashboard from "./components/ManagerDashboard";
 
-const clientCompany = "VFC Multimarcas";
+const clientCompany = "Soluções Financeiras";
 const currentDateLabel = new Intl.DateTimeFormat("pt-BR", {
   weekday: "long",
   day: "2-digit",

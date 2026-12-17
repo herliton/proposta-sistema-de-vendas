@@ -25,6 +25,6 @@ logs/
 # Local/sensitive files
 /~/
 Dump*.sql
-vfc-multimarcas
-vfc-multimarcas.pub
+solucoes-financeiras
+solucoes-financeiras.pub
 backend/data/store.json

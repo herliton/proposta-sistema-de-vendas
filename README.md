@@ -1,4 +1,4 @@
-# VFC Multimarcas — Sistema de vendas
+# Soluções Financeiras — Sistema de vendas
 
 Aplicação web em evolução para gestão de veículos, clientes, propostas,
 contratos, equipes e relatórios.
@@ -72,7 +72,7 @@ manual; teste o fluxo em banco local/homologação antes de publicar.
 
 ## Testes manuais da API com Thunder Client
 
-Importe a coleção `backend/thunder-client/VFC-Multimarcas.json` na
+Importe a coleção `backend/thunder-client/solucoes-financeiras.json` na
 extensão Thunder Client. Configure as variáveis `baseUrl` (por exemplo
 `http://localhost:4000`), `token` e `role`. Execute
 `POST /api/auth/login` sem autorização, copie `data.token` da resposta e

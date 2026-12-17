@@ -55,7 +55,7 @@ app.use('/uploads', express.static(path.join(currentDir, '..', 'uploads'), { fal
 app.get('/api/health', async (req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
-    return res.json({ success: true, message: 'API VFC Multimarcas online', data: { status: 'ok', database: 'connected', timestamp: new Date().toISOString() } });
+    return res.json({ success: true, message: 'API Soluções Financeiras online', data: { status: 'ok', database: 'connected', timestamp: new Date().toISOString() } });
   } catch {
     return res.status(503).json({ success: false, message: 'Banco de dados indisponível', data: { status: 'degraded', database: 'disconnected', timestamp: new Date().toISOString() } });
   }

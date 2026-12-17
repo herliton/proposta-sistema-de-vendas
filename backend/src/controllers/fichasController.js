@@ -721,7 +721,7 @@ export const persistFichaWithPdf = async (req, res) => {
       try {
         await sendEmail({
           to: cliente.email,
-          subject: 'Sua Ficha do Cliente - VFC Multimarcas',
+          subject: 'Sua Ficha do Cliente - Soluções Financeiras',
           html: '<p>Segue em anexo sua ficha de cliente. Obrigado pela confiança!</p>',
           attachments: [
             {

@@ -30,10 +30,10 @@ export const downloadCommissionReport = async (req, res) => {
   const filename = `comissoes-${startDate}-${endDate}.pdf`;
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-  const doc = new PDFDocument({ size: 'A4', margin: 48, bufferPages: true, info: { Title: 'Relatório de comissões', Author: 'VFC Multimarcas' } });
+  const doc = new PDFDocument({ size: 'A4', margin: 48, bufferPages: true, info: { Title: 'Relatório de comissões', Author: 'Soluções Financeiras' } });
   doc.pipe(res);
   doc.rect(0, 0, 595.28, 115).fill('#102a43');
-  doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(11).text('VFC MULTIMARCAS', 48, 35, { characterSpacing: 1.2 });
+  doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(11).text('Soluções Financeiras', 48, 35, { characterSpacing: 1.2 });
   doc.fontSize(24).text('RELATÓRIO DE COMISSÕES', 48, 55);
   doc.font('Helvetica').fontSize(10).text(`Período: ${safeDate(start)} a ${safeDate(end)}`, 48, 87);
   doc.y = 138;
