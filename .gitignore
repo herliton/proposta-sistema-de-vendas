@@ -11,6 +11,10 @@ logs/
 *.log
 .claude-replay.*
 .tmp-*
+.agents/
+.claude/
+.cursor/
+.devin/
 /.figma/design-context/
 
 # Platform-managed agentplat state, not project source. In the

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent } from "react";
-import logoSemFundo from "../logo-sem-fundo.png";
+import logoSemFundo from "../src/logo-sem-fundo.png";
 import { API_BASE_URL, apiAssetUrl } from "./api/baseUrl";
 import { SESSION_EXPIRED_MESSAGE, TOKEN_KEY, USER_KEY, clearStoredSession, installSessionGuard, msUntilTokenExpires } from "./api/session";
 import { downloadCommissionReport } from "./api/reports";
